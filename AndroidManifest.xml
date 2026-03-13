@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.clockcompass.wallpaper">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application
+        android:allowBackup="true"
+        android:label="Clock Compass Wallpaper"
+        android:icon="@drawable/ic_launcher"
+        android:supportsRtl="true">
+
+        <service
+            android:name=".ClockWallpaperService"
+            android:enabled="true"
+            android:label="Clock Compass"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper_info"/>
+        </service>
+
+    </application>
+</manifest>
